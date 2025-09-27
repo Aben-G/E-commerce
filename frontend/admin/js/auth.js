@@ -1,6 +1,24 @@
+// Handle logout functionality
+function handleLogout() {
+    const isConfirmed = confirm('Are you sure you want to log out?');
+    if (isConfirmed) {
+        sessionStorage.removeItem('isAdminLoggedIn');
+        window.location.href = 'login.html';
+    }
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const loginForm = document.getElementById('loginForm');
     const registerForm = document.getElementById('registerForm');
+    const logoutButton = document.getElementById('logoutButton');
+
+    // Add click event for logout button if it exists
+    if (logoutButton) {
+        logoutButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            handleLogout();
+        });
+    }
 
     if (loginForm) {
         loginForm.addEventListener('submit', function(e) {

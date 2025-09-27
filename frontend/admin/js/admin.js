@@ -191,13 +191,17 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Handle logout
+    // Handle logout with confirmation
     const logoutButton = document.getElementById('logoutButton');
     if (logoutButton) {
         logoutButton.addEventListener('click', (e) => {
             e.preventDefault();
-            sessionStorage.removeItem('isAdminLoggedIn');
-            window.location.href = 'login.html';
+            // Show confirmation dialog
+            const isConfirmed = confirm('Are you sure you want to log out?');
+            if (isConfirmed) {
+                sessionStorage.removeItem('isAdminLoggedIn');
+                window.location.href = 'login.html';
+            }
         });
     }
 });
